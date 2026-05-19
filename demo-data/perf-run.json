@@ -1,0 +1,22 @@
+{
+  "project": "PerfLens Studio",
+  "run_id": "perf_run_1208",
+  "repository": "analytics-dashboard-next",
+  "regression_area": "chart rendering / bundle split",
+  "metrics": {
+    "lcp_before": "3.4s",
+    "lcp_after": "2.5s",
+    "bundle_before": "1.31MB",
+    "bundle_after": "914KB",
+    "render_count_before": 42,
+    "render_count_after": 11
+  },
+  "agents": [
+    "benchmark",
+    "trace",
+    "optimization_planner",
+    "coding",
+    "review"
+  ],
+  "status": "validated"
+}

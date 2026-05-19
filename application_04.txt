@@ -1,0 +1,5 @@
+我正在构建 PerfLens Studio，一个面向前端与 Node.js 项目的 AI 性能回归分析与优化工作台，目标是解决开发者在项目迭代中难以及时发现、定位和修复性能退化的问题。许多项目在功能不断增加后，会出现首屏加载变慢、组件重复渲染、bundle 体积膨胀、接口延迟升高、慢查询增多等问题。传统排查方式需要开发者手动对比 benchmark、Lighthouse 报告、React Profiler、bundle analyzer、源码 diff 和测试日志，过程耗时且高度依赖经验。PerfLens Studio 希望把这套分析流程做成可复用的 AI Coding 工作流，让模型能够从性能数据和代码上下文中定位真实瓶颈，并生成可验证、可回滚的小范围优化补丁。
+
+项目的核心流程由多个 Agent 协作完成。Benchmark Agent 会读取主分支和当前分支的性能报告，比较 LCP、TTI、CPU time、bundle size、内存曲线和接口耗时等指标，识别是否存在明确回归。Trace Agent 会结合 React Profiler、Node trace、flame summary、慢查询日志和调用链，定位重复渲染、慢函数、阻塞路径、错误导入和过重依赖。Optimization Planner Agent 会把性能问题拆成可执行任务，例如 memo 化热点计算、拆分路由 chunk、延迟加载重型组件、优化数据格式化函数或增加缓存策略，并给出影响范围和回滚方案。Coding Agent 会在 OpenClaw、OpenCode 等 AI 编程工具中调用 MiMo 生成代码 patch、补充性能回归测试和预算检查，并根据 benchmark 复测结果进行多轮修复。Review Agent 最后输出 PR 级报告，包括根因分析、性能前后对比、行为一致性检查、风险等级和发布建议。
+
+这个项目非常依赖长上下文、多轮推理和工具调用。单次性能回归分析通常需要同时读取性能报告、profile 日志、bundle 分析文件、源码调用链、PR diff 和测试结果；单个优化任务也往往需要经历指标对比、热点定位、优化规划、代码生成、复测分析、补丁修正、风险审查与报告生成等多个回合。我计划使用 20 到 30 个真实开源项目做 benchmark，覆盖 React、Next.js、Node.js API 服务和数据可视化项目，每个项目选择 5 到 10 个真实性能问题或模拟回归场景，评估 MiMo 在长上下文性能诊断、代码优化、测试补齐和 PR Review 中的效果。由于需要持续读取大量上下文并进行多轮实验，希望申请较高 Token Plan 额度，用于完成 demo、评测和持续迭代。
